@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="music-player">
+         
+            <div class="album-art-container">
+                <div class="album-art" id="albumArt">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=400&fit=crop" alt="Album Art" id="albumImage">
+                </div>
+            </div>
+
+          
+            <div class="song-info">
+                <h2 class="song-title" id="songTitle">Loading...</h2>
+                <p class="song-artist" id="songArtist">Artist</p>
+            </div>
+
+            
+            <div class="progress-container">
+                <span class="time current-time" id="currentTime">0:00</span>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress" id="progress"></div>
+                    <input type="range" class="timeline-slider" id="timeline" value="0" min="0" max="100" step="0.1">
+                </div>
+                <span class="time total-time" id="totalTime">0:00</span>
+            </div>
+
+           
+            <div class="controls">
+                <button class="control-btn" id="prevBtn" aria-label="Previous">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 20L9 12l10-8v16z"/>
+                        <path d="M5 19V5"/>
+                    </svg>
+                </button>
+                <button class="control-btn play-btn" id="playBtn" aria-label="Play">
+                    <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+                    </svg>
+                </button>
+                <button class="control-btn" id="nextBtn" aria-label="Next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 4l10 8-10 8V4z"/>
+                        <path d="M19 5v14"/>
+                    </svg>
+                </button>
+            </div>
+
+            
+            <div class="volume-container">
+                <button class="volume-btn" id="volumeBtn" aria-label="Volume">
+                    <svg class="volume-icon volume-high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                        <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+                    </svg>
+                    <svg class="volume-icon volume-mute hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+                    </svg>
+                </button>
+                <input type="range" class="volume-slider" id="volumeSlider" value="70" min="0" max="100" step="1">
+            </div>
+
+           
+            <button class="playlist-toggle" id="playlistToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                </svg>
+                <span>Playlist</span>
+            </button>
+        </div>
+
+      
+        <div class="playlist-section" id="playlistSection">
+            <h3 class="playlist-title">Playlist</h3>
+            <div class="playlist" id="playlist">
+               
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
